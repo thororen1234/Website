@@ -2,6 +2,7 @@ import * as comlink from "comlink"
 import { SERVER_BASE_URL } from "../config"
 import initWasm, {
     type Bundle,
+    type ExperimentInfo,
     type ExportTreeNode,
     get_bundle,
     MonacoPosition,
@@ -9,6 +10,7 @@ import initWasm, {
     set_server_base_url,
 } from "../libsadancore/libsadancore.js"
 import type {
+    CssModule,
     ModuleDeps,
     ModuleGraph,
     ModuleHover,
@@ -37,6 +39,8 @@ function toWasmPosition({ lineNumber, column }: ModulePosition) {
 export class BundleWorker {
     #bundle: Bundle | null = null
     #loading: Promise<Bundle> | null = null
+    #cssModules: Promise<CssModule[]> | null = null
+    #cssVars: string[] | null = null
 
     async loadBuild(buildHash: string) {
         if (this.#bundle) return
@@ -158,6 +162,22 @@ export class BundleWorker {
                 target: String(to),
             })),
         }
+    }
+
+    getExperiments() {
+        return this.bundle.get_experiments() as ExperimentInfo[]
+    }
+
+    getCssModules() {
+        this.#cssModules ??= this.bundle.get_class_names() as Promise<
+            CssModule[]
+        >
+        this.#cssModules.catch(() => (this.#cssModules = null))
+        return this.#cssModules
+    }
+
+    getCssVars() {
+        return (this.#cssVars ??= this.bundle.get_css_vars())
     }
 }
 

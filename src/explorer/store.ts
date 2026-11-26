@@ -9,7 +9,7 @@ interface ExplorerState {
     buildHash: string | null
     bundleApi: BundleApi | null
     selectedModule: number | null
-    panel: "code" | "graph"
+    panel: "code" | "graph" | "experiments" | "css" | "intl"
     sidebarOpen: boolean
     navigate: (moduleId: number, selection?: CodeSelection) => void
 }

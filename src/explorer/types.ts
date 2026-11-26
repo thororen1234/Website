@@ -7,6 +7,11 @@ export interface Build {
     channels: ReleaseChannel[]
 }
 
+export interface BuildsPage<T> {
+    builds: T[]
+    nextCursor?: number
+}
+
 export type AndroidChannel = "alpha" | "beta" | "stable"
 
 export interface AndroidBuild {
@@ -72,6 +77,26 @@ export interface ModuleGraph {
         height: number
     }[]
     edges: { id: string; source: string; target: string }[]
+}
+
+export interface CssClassName {
+    module: number
+    exported_as: string
+    span: { start: number; end: number }
+    value: string
+}
+
+export interface CssModule {
+    class_names: CssClassName[]
+}
+
+export interface IntlDiff {
+    found: Record<string, string>
+    missing: string[]
+    stale: string[]
+    counts: { found: number; missing: number; stale: number }
+    added?: Record<string, string | null>
+    removed?: Record<string, string | null>
 }
 
 export interface SourceMatch {

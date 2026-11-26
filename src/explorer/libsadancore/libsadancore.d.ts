@@ -12,6 +12,27 @@ export interface BundleSearchResultInfo {
     preview: string;
 }
 
+export type ExperimentScope = "user" | "guild" | "installation";
+
+export interface ExperimentVariant {
+    key: string;
+    label: string | null;
+    config: unknown;
+}
+
+export interface ExperimentInfo {
+    moduleId: number;
+    /** offset into the unformatted module source */
+    rawIndex: number;
+    type: "apex" | "normal";
+    scope: ExperimentScope;
+    /** apex name or normal experiment id */
+    name: string;
+    label: string | null;
+    defaultConfig: unknown;
+    variants: ExperimentVariant[];
+}
+
 export interface BundleSearchLocation {
     lineNumber: number;
     column: number;
@@ -42,9 +63,25 @@ export interface Bundle {
     get_search_result_info(module_id: number, raw_index: number, long_preview: boolean): BundleSearchResultInfo;
     get_search_location(module_id: number, raw_index: number): BundleSearchLocation;
     get_module_export_map(module_id: number): ExportTreeNode[];
+    get_experiments(): ExperimentInfo[];
 }
 
 
+
+/**
+ * One page of builds, newest first
+ */
+export class BuildsPage {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    readonly builds: Meta[];
+    /**
+     * Pass as `before` to [`get_builds_page`] for the next page. `undefined`
+     * on the last page
+     */
+    readonly next_cursor: bigint | undefined;
+}
 
 export class Bundle {
     private constructor();
@@ -54,6 +91,8 @@ export class Bundle {
      * Depth defaults to 1.
      */
     gen_graph(module_id: number, depth?: number | null): LaidOutGraph;
+    get_class_names(): Promise<any[]>;
+    get_css_vars(): string[];
     get_id_list(): Uint32Array;
     get_module_dependencies(module_id: number): any;
     get_module_export_map(module_id: number): any;
@@ -112,6 +151,9 @@ export class Meta {
     static sort_newest_first(a: Meta, b: Meta): number;
     readonly build_hash: string;
     readonly build_number: number;
+    /**
+     * The release channels this build was seen on.
+     */
     readonly channels: string[];
     readonly entry_point: number | undefined;
     readonly first_seen: bigint;
@@ -161,9 +203,30 @@ export class MonacoRange {
     readonly start: MonacoPosition;
 }
 
-export function get_builds(): Promise<Meta[]>;
+/**
+ * URL of the full bundle for `build_hash`.
+ *
+ * Lets JS download the bundle itself (e.g. to report progress) and pass the
+ * bytes to [`parse_bundle`].
+ */
+export function full_bundle_endpoint(build_hash: string): string;
+
+/**
+ * Fetches the page of builds first seen before `before`, or the newest
+ * builds if it's `undefined`
+ */
+export function get_builds_page(before?: bigint | null): Promise<BuildsPage>;
 
 export function get_bundle(build_hash: string, drop_sources: boolean): Promise<Bundle>;
+
+/**
+ * Builds a [`Bundle`] from the raw (zstd-compressed) response body of
+ * [`full_bundle_endpoint`].
+ *
+ * # Errors
+ * If the data fails to decompress or deserialize.
+ */
+export function parse_bundle(data: Uint8Array, drop_sources: boolean): Bundle;
 
 /**
  * Points every request at another explorer_server compatible host.
@@ -176,6 +239,7 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
+    readonly __wbg_buildspage_free: (a: number, b: number) => void;
     readonly __wbg_bundle_free: (a: number, b: number) => void;
     readonly __wbg_get_hoverinfo_range: (a: number) => number;
     readonly __wbg_get_jsnode_height: (a: number) => number;
@@ -202,7 +266,12 @@ export interface InitOutput {
     readonly __wbg_set_jsnode_y: (a: number, b: number) => void;
     readonly __wbg_set_monacoposition_column: (a: number, b: number) => void;
     readonly __wbg_set_monacoposition_line: (a: number, b: number) => void;
+    readonly buildspage_builds: (a: number, b: number) => void;
+    readonly buildspage_next_cursor: (a: number, b: number) => void;
     readonly bundle_gen_graph: (a: number, b: number, c: number) => number;
+    readonly bundle_get_class_names: (a: number) => number;
+    readonly bundle_get_css_vars: (a: number, b: number) => void;
+    readonly bundle_get_experiments: (a: number, b: number) => void;
     readonly bundle_get_id_list: (a: number, b: number) => void;
     readonly bundle_get_module_dependencies: (a: number, b: number, c: number) => void;
     readonly bundle_get_module_deps: (a: number, b: number) => number;
@@ -215,7 +284,8 @@ export interface InitOutput {
     readonly bundle_provide_hover: (a: number, b: number, c: number) => number;
     readonly bundle_provide_references: (a: number, b: number, c: number) => number;
     readonly bundle_search_modules: (a: number, b: number, c: number, d: number, e: number) => void;
-    readonly get_builds: () => number;
+    readonly full_bundle_endpoint: (a: number, b: number, c: number) => void;
+    readonly get_builds_page: (a: number, b: bigint) => number;
     readonly get_bundle: (a: number, b: number, c: number) => number;
     readonly hoverinfo_content: (a: number, b: number) => void;
     readonly hoverinfo_i18n_key: (a: number, b: number) => void;
@@ -231,6 +301,7 @@ export interface InitOutput {
     readonly meta_first_seen: (a: number) => bigint;
     readonly meta_sort_newest_first: (a: number, b: number) => number;
     readonly monacoposition_new: (a: number, b: number) => number;
+    readonly parse_bundle: (a: number, b: number, c: number, d: number) => void;
     readonly set_server_base_url: (a: number, b: number) => void;
     readonly start_: () => void;
     readonly rust_zstd_wasm_shim_calloc: (a: number, b: number) => number;
@@ -241,8 +312,8 @@ export interface InitOutput {
     readonly rust_zstd_wasm_shim_memmove: (a: number, b: number, c: number) => number;
     readonly rust_zstd_wasm_shim_memset: (a: number, b: number, c: number) => number;
     readonly rust_zstd_wasm_shim_qsort: (a: number, b: number, c: number, d: number) => void;
-    readonly __wasm_bindgen_func_elem_1229: (a: number, b: number, c: number, d: number) => void;
-    readonly __wasm_bindgen_func_elem_1233: (a: number, b: number, c: number, d: number) => void;
+    readonly __wasm_bindgen_func_elem_1722: (a: number, b: number, c: number, d: number) => void;
+    readonly __wasm_bindgen_func_elem_1726: (a: number, b: number, c: number, d: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number) => void;

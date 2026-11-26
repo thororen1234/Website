@@ -16,10 +16,11 @@ import type {
     AndroidBuild,
     AndroidChannel,
     Build,
+    BuildsPage,
     ReleaseChannel,
 } from "../types"
 import DatePicker, { dayKey, formatDateValue } from "./DatePicker"
-import { errorMessage, useAsync } from "./useAsync"
+import { errorMessage } from "./useAsync"
 
 const dateFormat = new Intl.DateTimeFormat(undefined, {
     dateStyle: "medium",
@@ -150,24 +151,52 @@ function Builds<
     Card,
     note,
 }: {
-    load: () => Promise<T[]>
+    load: (before?: number) => Promise<T[] | BuildsPage<T>>
     filters: { value: Filter<C>; label: string }[]
     keyOf: (build: T) => string | number
     Card: (props: { build: T; latest: boolean }) => ReactNode
     note?: string
 }) {
-    const builds = useAsync(load)
+    const [pages, setPages] = useState<BuildsPage<T>[]>([])
+    const [error, setError] = useState<unknown>(null)
+    const [wantMore, setWantMore] = useState(false)
+    const [loadAll, setLoadAll] = useState(false)
     const [count, setCount] = useState(PAGE_SIZE)
     const [filter, setFilter] = useState<Filter<C>>("all")
     const [date, setDate] = useState<string | null>(null)
     const sentinel = useRef<HTMLDivElement>(null)
 
+    const done = pages.length > 0 && pages.at(-1)!.nextCursor == null
+    const fetching =
+        !done && error == null && (!pages.length || wantMore || loadAll)
+
+    useEffect(() => {
+        if (!fetching) return
+        let cancelled = false
+
+        load(pages.at(-1)?.nextCursor).then(
+            (page) => {
+                if (cancelled) return
+                setPages((prev) => [
+                    ...prev,
+                    Array.isArray(page) ? { builds: page } : page,
+                ])
+                setWantMore(false)
+            },
+            (error) => !cancelled && setError(error),
+        )
+
+        return () => {
+            cancelled = true
+        }
+    }, [fetching, pages, load])
+
     const sorted = useMemo(
         () =>
-            builds.status === "success"
-                ? builds.data.toSorted((a, b) => b.firstSeen - a.firstSeen)
-                : [],
-        [builds],
+            pages
+                .flatMap((page) => page.builds)
+                .toSorted((a, b) => b.firstSeen - a.firstSeen),
+        [pages],
     )
 
     const hasChannels = sorted.some((build) => build.channels.length)
@@ -215,26 +244,28 @@ function Builds<
 
     useEffect(() => {
         const el = sentinel.current
-        if (!el || !hasMore) return
+        if (!el || (!hasMore && done)) return
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) setCount((c) => c + PAGE_SIZE)
+                if (!entry.isIntersecting) return
+                if (hasMore) setCount((c) => c + PAGE_SIZE)
+                else setWantMore(true)
             },
             { rootMargin: "800px" },
         )
         observer.observe(el)
         return () => observer.disconnect()
-    }, [hasMore, count])
+    }, [hasMore, count, done, pages])
 
-    if (builds.status === "error") {
+    if (!pages.length && error != null) {
         return (
             <p className="text-sm text-rose-500">
-                Couldn&apos;t load the build list: {errorMessage(builds.error)}
+                Couldn&apos;t load the build list: {errorMessage(error)}
             </p>
         )
     }
 
-    if (builds.status !== "success") {
+    if (!pages.length) {
         return (
             <p className={`flex items-center gap-2 ${mutedClass}`}>
                 <LoaderCircle size={16} className="animate-spin" /> Loading
@@ -268,6 +299,7 @@ function Builds<
                         setCount(PAGE_SIZE)
                     }}
                     counts={dayCounts}
+                    onOpen={() => setLoadAll(true)}
                 />
             </div>
 
@@ -285,14 +317,29 @@ function Builds<
                     ))}
                 </ul>
             ) : (
-                <p className={mutedClass}>
-                    {date
-                        ? `No ${filter === "all" ? "" : filter} builds from ${formatDateValue(date)}.`
-                        : `No ${filter} builds right now.`}
-                </p>
+                done && (
+                    <p className={mutedClass}>
+                        {date
+                            ? `No ${filter === "all" ? "" : filter} builds from ${formatDateValue(date)}.`
+                            : `No ${filter} builds right now.`}
+                    </p>
+                )
             )}
 
-            {hasMore && <div ref={sentinel} className="h-px" />}
+            {(hasMore || !done) && <div ref={sentinel} className="h-px" />}
+
+            {fetching && (
+                <LoaderCircle
+                    size={16}
+                    className="mx-auto animate-spin text-neutral-500"
+                />
+            )}
+
+            {error != null && (
+                <p className="text-sm text-rose-500">
+                    Couldn&apos;t load more builds: {errorMessage(error)}
+                </p>
+            )}
         </>
     )
 }

@@ -4,8 +4,11 @@ import {
     Download,
     FileCode,
     FileText,
+    FlaskConical,
+    Languages,
     LoaderCircle,
     Network,
+    Palette,
     PanelLeftClose,
     PanelLeftOpen,
     Settings,
@@ -28,13 +31,24 @@ import { setupMonaco } from "../monaco"
 import { moduleHref, readModuleId, readSelection } from "../routes"
 import { loadBuild, useExplorerStore } from "../store"
 import CodeView from "./CodeView"
+import CssEditor from "./CssEditor"
+import Experiments from "./Experiments"
 import GraphView from "./GraphView"
+import IntlDiff from "./IntlDiff"
 import SettingsDialog from "./SettingsDialog"
 import Sidebar from "./Sidebar"
 import { errorMessage, useAsync } from "./useAsync"
 
 export const iconButtonClass =
     "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-zinc-300 bg-zinc-100 text-neutral-600 transition-colors hover:bg-zinc-200 hover:text-rose-500 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-neutral-300 dark:hover:bg-zinc-800"
+
+const panels = [
+    { id: "code", label: "Code", icon: FileCode },
+    { id: "graph", label: "Graph", icon: Network },
+    { id: "experiments", label: "Experiments", icon: FlaskConical },
+    { id: "css", label: "CSS", icon: Palette },
+    { id: "intl", label: "Intl", icon: Languages },
+] as const
 
 // The sidebar covers the code view on narrow screens
 export const isNarrow = () => matchMedia("(max-width: 767px)").matches
@@ -200,6 +214,21 @@ function ExplorerLayout({
                             <GraphView dark={dark} />
                         </div>
                     )}
+                    {panel === "experiments" && (
+                        <div className="absolute inset-0">
+                            <Experiments />
+                        </div>
+                    )}
+                    {panel === "css" && (
+                        <div className="absolute inset-0">
+                            <CssEditor />
+                        </div>
+                    )}
+                    {panel === "intl" && (
+                        <div className="absolute inset-0">
+                            <IntlDiff />
+                        </div>
+                    )}
                 </main>
             </div>
         </div>
@@ -256,38 +285,25 @@ export function Header({
                     role="tablist"
                     className="inline-flex w-fit rounded-xl bg-zinc-200 p-1 dark:bg-zinc-800"
                 >
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={panel === "code"}
-                        onClick={() =>
-                            useExplorerStore.setState({ panel: "code" })
-                        }
-                        className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                            panel === "code"
-                                ? "bg-zinc-100 text-neutral-900 shadow-sm dark:bg-zinc-700 dark:text-neutral-100"
-                                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-                        }`}
-                    >
-                        <FileCode size={14} />
-                        <span className="max-sm:sr-only">Code</span>
-                    </button>
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={panel === "graph"}
-                        onClick={() =>
-                            useExplorerStore.setState({ panel: "graph" })
-                        }
-                        className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                            panel === "graph"
-                                ? "bg-zinc-100 text-neutral-900 shadow-sm dark:bg-zinc-700 dark:text-neutral-100"
-                                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-                        }`}
-                    >
-                        <Network size={14} />
-                        <span className="max-sm:sr-only">Graph</span>
-                    </button>
+                    {panels.map(({ id, label, icon: Icon }) => (
+                        <button
+                            key={id}
+                            type="button"
+                            role="tab"
+                            aria-selected={panel === id}
+                            onClick={() =>
+                                useExplorerStore.setState({ panel: id })
+                            }
+                            className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                                panel === id
+                                    ? "bg-zinc-100 text-neutral-900 shadow-sm dark:bg-zinc-700 dark:text-neutral-100"
+                                    : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                            }`}
+                        >
+                            <Icon size={14} />
+                            <span className="max-sm:sr-only">{label}</span>
+                        </button>
+                    ))}
                 </div>
             )}
 

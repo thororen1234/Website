@@ -12,6 +12,18 @@ self.MonacoEnvironment = {
                 { type: "module" },
             )
         }
+        if (label === "css") {
+            return new Worker(
+                new URL("./worker/monaco-css.worker.ts", import.meta.url),
+                { type: "module" },
+            )
+        }
+        if (label === "json") {
+            return new Worker(
+                new URL("./worker/monaco-json.worker.ts", import.meta.url),
+                { type: "module" },
+            )
+        }
         return new Worker(
             new URL("./worker/monaco-editor.worker.ts", import.meta.url),
             { type: "module" },
@@ -23,7 +35,9 @@ let highlighterPromise: ReturnType<typeof createHighlighter> | undefined
 const setupPromises = new Map<string, Promise<void>>()
 
 // shikiToMonaco only adds tokenizers for the languages loaded so far, so it runs again for each new one
-export function setupMonaco(language: "javascript" | "java" = "javascript") {
+export function setupMonaco(
+    language: "javascript" | "java" | "json" | "css" = "javascript",
+) {
     let setupPromise = setupPromises.get(language)
 
     if (!setupPromise) {

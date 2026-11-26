@@ -10,14 +10,14 @@ export type SourcesApi = comlink.Remote<SourcesWorkerApi>
 
 let builds: comlink.Remote<GetBuilds> | undefined
 
-export function getBuilds() {
+export function getBuilds(before?: number) {
     builds ??= comlink.wrap<GetBuilds>(
         new Worker(new URL("./worker/builds.worker.ts", import.meta.url), {
             type: "module",
             name: "discord-builds",
         }),
     )
-    return builds()
+    return builds(before)
 }
 
 export async function getAndroidBuilds(): Promise<AndroidBuild[]> {

@@ -64,10 +64,12 @@ export default function DatePicker({
     value,
     onChange,
     counts,
+    onOpen,
 }: {
     value: string | null
     onChange: (value: string | null) => void
     counts: Record<string, number>
+    onOpen: () => void
 }) {
     const totals = useMemo(() => {
         const sums: Record<string, number> = {}
@@ -126,6 +128,7 @@ export default function DatePicker({
 
     const toggle = () => {
         if (!open) {
+            onOpen()
             setMode(value ? dateModeOf(value) : "day")
             setView(initialView())
         }

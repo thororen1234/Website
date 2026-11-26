@@ -52,22 +52,22 @@ index 88743b3..2bcd037 100644
 +	format!("{}/build/{build_hash}/full", server_base_url())
  }
 diff --git a/crates/libsadancore/src/explorer/meta.rs b/crates/libsadancore/src/explorer/meta.rs
-index f2d8280..180fda0 100644
+index 318fc03..414f865 100644
 --- a/crates/libsadancore/src/explorer/meta.rs
 +++ b/crates/libsadancore/src/explorer/meta.rs
 @@ -1,5 +1,8 @@
 +use std::io::Read as _;
 +
- use explorer_types::{BuildList, BundleMetadata, TModuleId};
+ use explorer_types::{BuildList, BundleMetadata, Channel, TModuleId};
  use js_sys::{ArrayBuffer, Uint8Array};
 +use serde::Deserialize;
  use wasm_bindgen::{JsCast as _, prelude::wasm_bindgen};
  
  use crate::{
-@@ -9,14 +12,21 @@ use crate::{
- };
+@@ -10,14 +13,21 @@ use crate::{
  
  #[wasm_bindgen]
+ #[derive(Clone)]
 -pub struct Meta(BundleMetadata);
 +pub struct Meta(BundleMetadata, Vec<String>);
  
@@ -78,7 +78,7 @@ index f2d8280..180fda0 100644
  	}
  }
  
-+/// Release channels a build was seen on. Only sent by servers that track more than one channel.
++/// Release channels as sent by servers that track more than stable and canary.
 +#[derive(Deserialize, Default)]
 +struct MetaChannels {
 +	#[serde(default)]
@@ -88,34 +88,34 @@ index f2d8280..180fda0 100644
  #[wasm_bindgen]
  #[expect(
  	clippy::missing_const_for_fn,
-@@ -39,6 +49,10 @@ impl Meta {
- 	pub fn entry_point(&self) -> Option<TModuleId> {
- 		self.0.entry_point.map(Into::into)
- 	}
-+	#[wasm_bindgen(getter)]
-+	pub fn channels(&self) -> Vec<String> {
-+		self.1.clone()
-+	}
- 	#[wasm_bindgen]
- 	pub fn sort_newest_first(a: &Self, b: &Self) -> i8 {
- 		a.0.first_seen.cmp(&b.0.first_seen) as i8
-@@ -49,7 +63,7 @@ impl Meta {
- pub async fn get_builds() -> Result<Box<[Meta]>> {
- 	// fetch list of builds from the server
+@@ -43,6 +53,9 @@ impl Meta {
+ 	/// The release channels this build was seen on.
+ 	#[wasm_bindgen(getter)]
+ 	pub fn channels(&self) -> Vec<String> {
++		if !self.1.is_empty() {
++			return self.1.clone();
++		}
+ 		self.0
+ 			.channel
+ 			.iter()
+@@ -91,8 +104,8 @@ impl BuildsPage {
+ #[wasm_bindgen]
+ pub async fn get_builds_page(before: Option<u64>) -> Result<BuildsPage> {
+ 	let url = match before {
+-		Some(before) => format!("{LIST_BUILDS_ENDPOINT}?before={before}"),
+-		None => LIST_BUILDS_ENDPOINT.to_owned(),
++		Some(before) => format!("{}?before={before}", LIST_BUILDS_ENDPOINT()),
++		None => LIST_BUILDS_ENDPOINT(),
+ 	};
  	// TODO: streaming decode
--	let arr_buf = fetch(LIST_BUILDS_ENDPOINT)
-+	let arr_buf = fetch(&LIST_BUILDS_ENDPOINT())
- 		.await?
- 		.array_buffer()?
- 		.fut()
-@@ -62,10 +76,14 @@ pub async fn get_builds() -> Result<Box<[Meta]>> {
- 	data.builds
+ 	let arr_buf = fetch(&url)
+@@ -109,9 +122,14 @@ pub async fn get_builds_page(before: Option<u64>) -> Result<BuildsPage> {
+ 		.builds
  		.into_iter()
  		.map(|zstd_raw_meta| -> Result<_> {
 -			let mpk_raw_meta =
 -				zstd::Decoder::new(&*zstd_raw_meta).map_err(Error::Zstd)?;
--			let d = rmp_serde::from_read(mpk_raw_meta)?;
--			Ok(Meta(d))
+-			Ok(Meta(rmp_serde::from_read(mpk_raw_meta)?))
 +			let mut mpk_raw_meta = Vec::new();
 +			zstd::Decoder::new(&*zstd_raw_meta)
 +				.and_then(|mut decoder| decoder.read_to_end(&mut mpk_raw_meta))
@@ -125,5 +125,5 @@ index f2d8280..180fda0 100644
 +				rmp_serde::from_slice(&mpk_raw_meta).unwrap_or_default();
 +			Ok(Meta(meta, channels))
  		})
- 		.collect()
- }
+ 		.collect::<Result<_>>()?;
+ 	Ok(BuildsPage {

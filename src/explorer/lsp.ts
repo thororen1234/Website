@@ -1,4 +1,4 @@
-import { UPSTREAM_ISSUE_URL } from "./config"
+import { SERVER_BASE_URL, UPSTREAM_ISSUE_URL } from "./config"
 import { monaco } from "./monaco"
 import { moduleHref } from "./routes"
 import {
@@ -11,14 +11,26 @@ import type { ModuleLocation } from "./types"
 
 const COPY_COMMAND = "explorer.copyIntlFind"
 
-let intlKeys: Record<string, string> | undefined
+let intlKeys: Promise<Record<string, string>> | undefined
+
+export function loadIntlKeys() {
+    intlKeys ??= fetch(`${SERVER_BASE_URL}/intl/keys`)
+        .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`)
+            return res.json() as Promise<Record<string, string>>
+        })
+        .catch(
+            async () =>
+                (await import("./lsp/intl-keys.json")).default as Record<
+                    string,
+                    string
+                >,
+        )
+    return intlKeys
+}
 
 async function unhashIntlKey(key: string) {
-    intlKeys ??= (await import("./lsp/intl-keys.json")).default as Record<
-        string,
-        string
-    >
-    return intlKeys[key]
+    return (await loadIntlKeys())[key]
 }
 
 function moduleFor(model: monaco.editor.ITextModel) {
@@ -146,6 +158,7 @@ export function registerLanguageFeatures() {
                     "noopener,noreferrer",
                 )
             } else {
+                useExplorerStore.setState({ panel: "code" })
                 useExplorerStore.getState().navigate(target.moduleId, search)
             }
 
