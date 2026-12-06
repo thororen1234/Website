@@ -192,7 +192,9 @@ export default async function Fortnite() {
 
                     <Widget icon={Tag} title="Version">
                         <span className={valueClass}>
-                            {news?.version ? `v${news.version}` : "Unknown"}
+                            {fortnite?.version || news?.version
+                                ? `v${fortnite?.version ?? news?.version}`
+                                : "Unknown"}
                         </span>
                     </Widget>
 

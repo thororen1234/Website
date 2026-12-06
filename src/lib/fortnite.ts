@@ -31,6 +31,7 @@ export interface FortniteStatus {
     queue: Queue
     incidents: FortniteEvent[]
     maintenances: FortniteEvent[]
+    version: string | null
     history: FortniteEvent[]
 }
 
@@ -42,10 +43,11 @@ export interface FortniteNews {
 export interface ShopItem {
     id: string
     name: string
-    image: string | null
+    images: string[]
     price: number
     regularPrice: number
     colors: string[]
+    bundle: boolean
 }
 
 export interface FortniteShop {
@@ -176,6 +178,15 @@ export async function getFortniteStatus(): Promise<FortniteStatus | null> {
             queue,
             incidents: events(summary, "incidents"),
             maintenances: events(summary, "scheduled_maintenances"),
+            version:
+                events(maintenances, "scheduled_maintenances")
+                    .filter((e) =>
+                        ["completed", "in_progress", "verifying"].includes(
+                            e.status,
+                        ),
+                    )
+                    .map((e) => e.name.match(/Downtime for v([\d.]+)/)?.[1])
+                    .find((v) => v !== undefined) ?? null,
             history: [
                 ...events(incidents, "incidents"),
                 ...events(maintenances, "scheduled_maintenances"),
@@ -237,9 +248,13 @@ interface ApiCosmetic {
 
 interface ApiShopEntry {
     offerId: string
+    devName?: string
+    newDisplayAssetPath?: string
     finalPrice: number
     regularPrice: number
-    layout?: { name?: string; index?: number }
+    layoutId?: string
+    sortPriority?: number
+    layout?: { name?: string; rank?: number }
     colors?: Record<string, string | undefined>
     bundle?: { name?: string; image?: string }
     newDisplayAsset?: { renderImages?: { image?: string }[] }
@@ -263,35 +278,59 @@ export async function getFortniteShop(): Promise<FortniteShop | null> {
         }
         if (!json.data) return null
 
-        const sections = new Map<string, { index: number; items: ShopItem[] }>()
-        for (const entry of json.data.entries ?? []) {
-            const cosmetic =
-                entry.brItems?.[0] ??
-                entry.tracks?.[0] ??
-                entry.cars?.[0] ??
-                entry.instruments?.[0]
-            const name = entry.layout?.name?.trim() || "Other"
-            if (!sections.has(name))
-                sections.set(name, {
-                    index: entry.layout?.index ?? Infinity,
-                    items: [],
-                })
+        const row = (entry: ApiShopEntry) =>
+            Number(entry.layoutId?.split(".").at(-1)) || 0
+        const entries = (json.data.entries ?? []).sort(
+            (a, b) =>
+                (b.layout?.rank ?? -Infinity) - (a.layout?.rank ?? -Infinity) ||
+                row(b) - row(a) ||
+                (b.sortPriority ?? 0) - (a.sortPriority ?? 0),
+        )
 
-            sections.get(name)!.items.push({
+        const sections = new Map<string, ShopItem[]>()
+        for (const entry of entries) {
+            const cosmetics = [
+                ...(entry.brItems ?? []),
+                ...(entry.tracks ?? []),
+                ...(entry.cars ?? []),
+                ...(entry.instruments ?? []),
+            ]
+            const cosmetic = cosmetics[0]
+            const icons = [
+                ...new Map(
+                    cosmetics.map((c) => [
+                        c.name ?? `track:${c.title}`,
+                        c.images?.icon ?? c.images?.large ?? c.albumArt,
+                    ]),
+                ).values(),
+            ].filter((i) => i !== undefined)
+            const render = entry.newDisplayAsset?.renderImages?.[0]?.image
+            const bundle = !!entry.newDisplayAssetPath?.includes("_Bundle")
+            const art = bundle ? (entry.bundle?.image ?? render) : undefined
+            const name = entry.layout?.name?.trim() || "Other"
+            if (!sections.has(name)) sections.set(name, [])
+
+            sections.get(name)!.push({
                 id: entry.offerId,
+                bundle,
                 name:
-                    entry.bundle?.name ??
+                    (bundle
+                        ? (entry.bundle?.name ??
+                          entry.devName
+                              ?.match(/^\[VIRTUAL\]\d+ x (.+?)(?:, | for )/)
+                              ?.at(1)
+                              ?.concat(" Bundle"))
+                        : undefined) ??
                     cosmetic?.name ??
                     cosmetic?.title ??
                     "Unknown",
-                image:
-                    entry.newDisplayAsset?.renderImages?.[0]?.image ??
-                    entry.bundle?.image ??
-                    cosmetic?.images?.featured ??
-                    cosmetic?.images?.icon ??
-                    cosmetic?.images?.large ??
-                    cosmetic?.albumArt ??
-                    null,
+                images: art
+                    ? [art]
+                    : icons.length > 0
+                      ? icons.slice(0, bundle ? 9 : 1)
+                      : render
+                        ? [render]
+                        : [],
                 price: entry.finalPrice,
                 regularPrice: entry.regularPrice,
                 colors: [entry.colors?.color1, entry.colors?.color3]
@@ -303,9 +342,7 @@ export async function getFortniteShop(): Promise<FortniteShop | null> {
         return {
             date: json.data.date,
             vbuckIcon: json.data.vbuckIcon ?? null,
-            sections: [...sections]
-                .sort(([, a], [, b]) => a.index - b.index)
-                .map(([name, { items }]) => ({ name, items })),
+            sections: [...sections].map(([name, items]) => ({ name, items })),
         }
     } catch (error) {
         console.error("Error fetching Fortnite shop:", error)
