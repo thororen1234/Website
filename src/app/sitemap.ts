@@ -12,6 +12,8 @@ const pages = [
     "/discord/snowflake",
     "/discord/timestamp",
     "/discord/markdown",
+    "/fortnite",
+    "/fortnite/shop",
     "/misc",
     "/misc/dev-tools",
     "/misc/minecraft-formatting",

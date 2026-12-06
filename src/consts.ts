@@ -3,6 +3,7 @@ import {
     Archive,
     Bot,
     Clock,
+    Gamepad2,
     Hash,
     Heart,
     House,
@@ -47,6 +48,7 @@ export const navLinks: NavLink[] = [
     { text: "Projects", href: "/projects", icon: Notebook },
     { text: "Now", href: "/now", icon: Radio },
     { text: "Discord", href: "/discord", icon: Discord },
+    { text: "Fortnite", href: "/fortnite", icon: Gamepad2 },
     { text: "Misc", href: "/misc", icon: Shapes },
 ]
 

@@ -7,6 +7,13 @@ import {
     socials,
 } from "@/consts"
 import { createCache } from "@/lib/daily-cache"
+import {
+    type FortniteStatus,
+    getFortniteStatus,
+    queueLabel,
+    statusInfo,
+    unknownStatus,
+} from "@/lib/fortnite"
 import { getProject, isActive, yearRange } from "@/lib/projects"
 import { excerpt } from "@/lib/text"
 import type { MiscPage, Project } from "@/types"
@@ -162,6 +169,34 @@ export function miscEmbed(page: MiscPage) {
     }
 }
 
+export function fortniteEmbed(fortnite: FortniteStatus) {
+    const downtime = fortnite.maintenances.find(
+        (m) => m.status === "in_progress" || m.status === "verifying",
+    )
+    const lines = [
+        `Servers: **${(statusInfo[fortnite.status] ?? unknownStatus).label}**`,
+        `Login queue: **${queueLabel(fortnite.queue)}**`,
+        ...[downtime, ...fortnite.incidents]
+            .filter((event) => event !== undefined)
+            .map((event) =>
+                event.url ? `[${event.name}](${event.url})` : event.name,
+            ),
+    ]
+
+    return {
+        type: 17,
+        accent_color: ACCENT_COLOR,
+        components: [
+            header(`# Fortnite\n${lines.join("\n")}`, FAVICON),
+            { type: 14, spacing: 1 },
+            ...linkRows([
+                { label: "Open page", url: `${siteUrl}/fortnite` },
+                { label: "Item shop", url: `${siteUrl}/fortnite/shop` },
+            ]),
+        ],
+    }
+}
+
 const PAGE_INFO: Record<
     string,
     { title: string; description: string; icon?: EmbedImage }
@@ -180,6 +215,17 @@ const PAGE_INFO: Record<
         title: "Discord",
         description:
             "Tools for Discord users, bot developers and client modders.",
+        icon: FAVICON,
+    },
+    fortnite: {
+        title: "Fortnite",
+        description:
+            "Live Fortnite server status, login queue, downtime, incidents and news.",
+        icon: FAVICON,
+    },
+    "fortnite-shop": {
+        title: "Fortnite Item Shop",
+        description: "Today's Fortnite item shop with prices.",
         icon: FAVICON,
     },
     misc: {
@@ -208,6 +254,11 @@ export async function getEmbed(params: URLSearchParams) {
                 href === `/${slug}`,
         )
         return tool ? miscEmbed(tool) : null
+    }
+
+    if (page === "fortnite") {
+        const fortnite = await getFortniteStatus()
+        if (fortnite) return fortniteEmbed(fortnite)
     }
 
     const info = page ? PAGE_INFO[page] : undefined
