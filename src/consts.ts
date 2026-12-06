@@ -237,6 +237,84 @@ export const projects: Project[] = [
         ],
     },
     {
+        slug: "vencord",
+        start: 2024,
+        title: "Vencord",
+        description:
+            "Vencord is the cutest Discord client mod and the upstream Equicord is forked from.",
+        url: "https://vencord.dev",
+        github: "https://github.com/Vendicated/Vencord",
+        icon: "/assets/icons/vencord.png",
+        tags: ["TypeScript"],
+        tasks: [
+            "Fixing plugins broken by Discord updates",
+            "Adding features to plugins like ReviewDB, BetterFolders and TextReplace",
+            "Typing Discord stores and components",
+        ],
+    },
+    {
+        slug: "equibop",
+        start: 2025,
+        title: "Equibop",
+        description:
+            "Equibop is Equicord's desktop app, a custom Discord client aiming for better performance and Linux support.",
+        github: "https://github.com/Equicord/Equibop",
+        icon: "/assets/icons/equibop.png",
+        tags: ["TypeScript", "Electron"],
+        tasks: [
+            "Fixing patches and settings after Discord updates",
+            "Maintaining CI, release builds and Linux packaging",
+        ],
+    },
+    {
+        slug: "mcdii-mods",
+        start: 2026,
+        title: "MCDII Mods",
+        description:
+            "Mods for Minecraft Dungeons II and a mod manager to install and toggle them.",
+        github: "https://github.com/thororen1234/MCDII-Mods",
+        icon: "/assets/icons/mcdii.png",
+        details: [
+            "The mods are written in C# with NeoRuneExtended and include custom skins and capes, stat overlays, better item tooltips and a replacement mod loader with an in-game Mods tab.",
+            "The mod manager is a Tauri app that installs, toggles, renames and deletes mods and downloads a loader if one isn't installed.",
+        ],
+        tags: ["C#", "Rust", "Tauri"],
+        tasks: ["Writing the mods", "Building the mod manager"],
+    },
+    {
+        slug: "discomod",
+        start: 2026,
+        end: 2026,
+        title: "DiscoMod",
+        description:
+            "DiscoMod is a mod manager for Dead as Disco that installs, toggles and organizes mods and custom songs.",
+        github: "https://github.com/thororen1234/DiscoMod",
+        icon: "/assets/icons/discomod.png",
+        details: [
+            "It sets up UE4SS in one click, plays and organizes custom tracks, pulls songs from DiscoMaps and mods from Nexus Mods, and supports custom CSS themes.",
+        ],
+        tags: ["Rust", "Tauri", "JavaScript"],
+        tasks: ["Building the app"],
+    },
+    {
+        slug: "metalinkextras",
+        start: 2026,
+        end: 2026,
+        title: "MetaLinkExtras",
+        description:
+            "MetaLinkExtras is a Windows tray app that combines Meta Quest Link utilities into one settings panel.",
+        github: "https://github.com/thororen1234/MetaLinkExtras",
+        icon: "/assets/icons/metalinkextras.png",
+        details: [
+            "It can send Meta Horizon Link to the tray, replace Oculus Dash so SteamVR launches instead, close SteamVR when Link exits and start with Windows.",
+        ],
+        tags: ["TypeScript"],
+        tasks: [
+            "Building the app",
+            "Porting MetaTrayApp and OculusKiller to TypeScript",
+        ],
+    },
+    {
         slug: "surge",
         start: 2024,
         end: 2025,
