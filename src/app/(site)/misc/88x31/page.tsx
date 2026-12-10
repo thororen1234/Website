@@ -2,6 +2,7 @@ import { RectangleHorizontal } from "lucide-react"
 import { siteUrl } from "@/consts"
 import { createMetadata } from "@/lib/metadata"
 import Box from "@/components/Base/Box"
+import ButtonPreview from "@/components/Tools/ButtonPreview"
 import CopyButton from "@/components/Tools/CopyButton"
 import ToolPage from "@/components/Tools/ToolPage"
 
@@ -19,6 +20,20 @@ const buttons = [
     { label: "Oozora", file: "thororen-duck-sky" },
     { label: "Shiggy", file: "thororen-shiggy" },
     { label: "Viggy", file: "thororen-viggy" },
+    { label: "Equicord", file: "thororen-equicord" },
+    { label: "Equicord spin", file: "thororen-equicord-spin" },
+    { label: "Equicord draw", file: "thororen-equicord-draw" },
+    { label: "Equicord fork", file: "thororen-equicord-fork" },
+    { label: "Equicord toggle", file: "thororen-equicord-toggle" },
+    { label: "Equicord dark", file: "thororen-equicord-dark" },
+    { label: "Equicord terminal", file: "thororen-equicord-terminal" },
+    { label: "Vencord", file: "thororen-vencord" },
+    { label: "Vencord zigzag", file: "thororen-vencord-zigzag" },
+    { label: "Vencord toggle", file: "thororen-vencord-toggle" },
+    { label: "Vencord dark", file: "thororen-vencord-dark" },
+    { label: "Heartbeat", file: "thororen-heartbeat" },
+    { label: "Minecraft", file: "thororen-minecraft" },
+    { label: "Mining", file: "thororen-mining" },
     { label: "Sticker bomb", file: "thororen-bomb", formats: ["png"] },
     { label: "Sticker bomb 2", file: "thororen-bomb2", formats: ["png"] },
 ]
@@ -33,13 +48,10 @@ export default function ButtonPage() {
                         compact
                         className="flex flex-col items-center gap-3"
                     >
-                        <img
-                            src={`/assets/88x31/${file}.${formats[0]}`}
-                            alt={label}
-                            width={88}
-                            height={31}
-                            draggable={false}
-                            className="my-2 h-[62px] w-[176px] select-none [image-rendering:pixelated]"
+                        <ButtonPreview
+                            file={file}
+                            label={label}
+                            formats={formats}
                         />
                         <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
                             {label}
