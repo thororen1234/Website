@@ -60,7 +60,7 @@ export default async function FortniteShop({
 
             {shop && (
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-                    <nav className="flex gap-1 overflow-x-auto max-lg:-mx-3 max-lg:px-3 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-52 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
+                    <nav className="flex gap-1 overflow-x-auto max-lg:-mx-3 max-lg:px-3 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-52 lg:shrink-0 lg:flex-col lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {tabs.map(({ name, href, count, active }) => (
                             <Link
                                 key={name}

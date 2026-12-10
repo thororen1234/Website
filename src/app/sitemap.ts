@@ -18,6 +18,7 @@ const pages = [
     "/misc/dev-tools",
     "/misc/minecraft-formatting",
     "/misc/meshos",
+    "/misc/88x31",
     "/beycord",
 ]
 

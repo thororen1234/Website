@@ -15,6 +15,7 @@ import {
     Palette,
     Pickaxe,
     Radio,
+    RectangleHorizontal,
     Shapes,
     User,
     Wrench,
@@ -118,6 +119,12 @@ export const miscPages: MiscPage[] = [
             "Generate device keys for MeshOS, with APK and firmware downloads.",
         href: "/misc/meshos",
         icon: KeyRound,
+    },
+    {
+        title: "88x31",
+        description: "My 88x31 button, ready to put on your site.",
+        href: "/misc/88x31",
+        icon: RectangleHorizontal,
     },
     {
         title: "Beycord",
