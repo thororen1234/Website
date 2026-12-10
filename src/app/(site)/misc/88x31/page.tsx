@@ -17,20 +17,24 @@ const buttons = [
     { label: "Shuba", file: "thororen-duck" },
     { label: "Shuba mini", file: "thororen-duck-name" },
     { label: "Oozora", file: "thororen-duck-sky" },
+    { label: "Shiggy", file: "thororen-shiggy" },
+    { label: "Viggy", file: "thororen-viggy" },
+    { label: "Sticker bomb", file: "thororen-bomb", formats: ["png"] },
+    { label: "Sticker bomb 2", file: "thororen-bomb2", formats: ["png"] },
 ]
 
 export default function ButtonPage() {
     return (
         <ToolPage icon={RectangleHorizontal} title="88x31" slug="88x31">
             <div className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4">
-                {buttons.map(({ label, file }) => (
+                {buttons.map(({ label, file, formats = ["gif", "png"] }) => (
                     <Box
                         key={file}
                         compact
                         className="flex flex-col items-center gap-3"
                     >
                         <img
-                            src={`/assets/88x31/${file}.gif`}
+                            src={`/assets/88x31/${file}.${formats[0]}`}
                             alt={label}
                             width={88}
                             height={31}
@@ -41,7 +45,7 @@ export default function ButtonPage() {
                             {label}
                         </span>
                         <div className="flex gap-2">
-                            {["gif", "png"].map((ext) => (
+                            {formats.map((ext) => (
                                 <CopyButton
                                     key={ext}
                                     label={ext.toUpperCase()}
