@@ -51,6 +51,7 @@ const buttons = [
     { label: "Grok", file: "thororen-grok" },
     { label: "Discord", file: "thororen-discord" },
     { label: "Discord Phoenix", file: "thororen-phoenix" },
+    { label: "Krystal", file: "thororen-krystal" },
     { label: "Sticker bomb", file: "thororen-bomb", formats: ["png"] },
     { label: "Sticker bomb 2", file: "thororen-bomb2", formats: ["png"] },
 ]
