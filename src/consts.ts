@@ -31,8 +31,6 @@ export const siteUrl = "https://www.thororen.com"
 export const discordUserId = "848339671629299742"
 export const pfpFallback = "/assets/avatar/fallback.png"
 export const githubUser = "thororen1234"
-export const lastfmUser = "thororen"
-export const lastfmApiKey = "ac7abdcfbbad42c788e072bbe43f1be6"
 
 export const malUsername = "thororen"
 export const steamId = "76561198278966555"

@@ -4,7 +4,6 @@ import Section from "@/components/Base/Section"
 import DiscordEmbed from "@/components/Layout/DiscordEmbed"
 import ActivityFeed from "@/components/Widgets/ActivityFeed"
 import CodingSection from "@/components/Widgets/CodingSection"
-import ListeningSection from "@/components/Widgets/ListeningSection"
 import SteamSection from "@/components/Widgets/SteamSection"
 import MinecraftSection from "@/components/Widgets/MinecraftSection"
 import LiveRefresh from "@/components/Widgets/LiveRefresh"
@@ -16,7 +15,7 @@ export const dynamic = "force-dynamic"
 export const metadata = createMetadata({
     title: "Now",
     description:
-        "What I'm up to right now: what I'm playing, listening to, watching and coding.",
+        "What I'm up to right now: what I'm playing, watching and coding.",
     path: "/now",
 })
 
@@ -30,7 +29,6 @@ export default function Now() {
                 <div className="flex flex-col gap-8 empty:hidden">
                     <SteamSection />
                     <MinecraftSection />
-                    <ListeningSection />
                     <WatchingSection />
                 </div>
 
