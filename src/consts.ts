@@ -429,6 +429,7 @@ const friendsList = [
         alt: "itsnaibuu",
         name: "Naibuu",
         id: "1120045713867423835",
+        button: "/assets/88x31/friends/naibuu.gif",
     },
     {
         url: "https://creations.works",
@@ -436,6 +437,7 @@ const friendsList = [
         alt: "creations",
         name: "creations",
         id: "209830981060788225",
+        button: "/assets/88x31/friends/creations.gif",
     },
     {
         url: "https://krystal.thororen.com",
@@ -443,13 +445,19 @@ const friendsList = [
         alt: "krystalskull",
         name: "Krystal",
         id: "929208515883569182",
+        button: "https://krystal.thororen.com/assets/88x31/678552e0-b2f0-441c-af7b-483a23360645.gif",
+    },
+    {
+        url: "https://vendicated.dev",
+        fallback: "https://avatars.githubusercontent.com/u/45497981",
+        alt: "vendicated",
+        name: "Vendicated",
+        id: "343383572805058560",
+        button: "https://vendicated.dev/assets/88x31/me.gif",
     },
 ]
 
-export const friends = friendsList.map(({ fallback, ...f }) => ({
-    ...f,
-    img: `/assets/profile?userId=${f.id}`,
-}))
+export const friends = friendsList.map(({ fallback, ...f }) => f)
 
 export const avatarFallbacks = new Map<string, string>([
     [discordUserId, pfpFallback],
