@@ -41,6 +41,7 @@ const buttons = [
     { label: "Firefox", file: "thororen-firefox" },
     { label: "Edge", file: "thororen-edge" },
     { label: "Opera", file: "thororen-opera" },
+    { label: "Brave", file: "thororen-brave" },
     { label: "Lolifox", file: "thororen-lolifox" },
     { label: "Helium", file: "thororen-helium" },
     { label: "Claude", file: "thororen-claude" },
