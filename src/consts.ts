@@ -455,6 +455,14 @@ const friendsList = [
         id: "343383572805058560",
         button: "https://vendicated.dev/assets/88x31/me.gif",
     },
+    {
+        url: "https://luqenov.dev",
+        fallback: "https://avatars.githubusercontent.com/u/83366426",
+        alt: "luqenov",
+        name: "luqenov",
+        id: "279448683672502274",
+        button: "https://luqenov.dev/assets/buttons/luqenov.gif",
+    },
 ]
 
 export const friends = friendsList.map(({ fallback, ...f }) => f)
