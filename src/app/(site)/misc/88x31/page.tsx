@@ -28,6 +28,8 @@ const buttons = [
     { label: "Equicord toggle", file: "thororen-equicord-toggle" },
     { label: "Equicord dark", file: "thororen-equicord-dark" },
     { label: "Equicord terminal", file: "thororen-equicord-terminal" },
+    { label: "Equicord crab dark", file: "thororen-equicord-crab-dark" },
+    { label: "Equicord crab light", file: "thororen-equicord-crab-light" },
     { label: "Equicord ticker", file: "thororen-equicord-ticker" },
     { label: "Vencord", file: "thororen-vencord" },
     { label: "Vencord zigzag", file: "thororen-vencord-zigzag" },
