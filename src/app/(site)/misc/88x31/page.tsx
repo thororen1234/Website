@@ -22,6 +22,7 @@ const buttons = [
     { label: "Shiggy", file: "thororen-shiggy" },
     { label: "Viggy", file: "thororen-viggy" },
     { label: "Giggly", file: "thororen-giggly" },
+    { label: "Giggly hehe", file: "thororen-giggly-hehe" },
     { label: "Equicord", file: "thororen-equicord" },
     { label: "Equicord spin", file: "thororen-equicord-spin" },
     { label: "Equicord draw", file: "thororen-equicord-draw" },
@@ -56,8 +57,15 @@ const buttons = [
     { label: "Discord", file: "thororen-discord" },
     { label: "Discord Phoenix", file: "thororen-phoenix" },
     { label: "Krystal", file: "thororen-krystal" },
+    { label: "Spotify", file: "thororen-spotify" },
+    { label: "YouTube", file: "thororen-youtube" },
+    { label: "Twitch", file: "thororen-twitch" },
+    { label: "Telegram", file: "thororen-telegram" },
     { label: "Sticker bomb", file: "thororen-bomb", formats: ["png"] },
     { label: "Sticker bomb 2", file: "thororen-bomb2", formats: ["png"] },
+    { label: "Sticker bomb giggly", file: "thororen-bomb-giggly", formats: ["png"] },
+    { label: "Sticker bomb shiggy", file: "thororen-bomb-shiggy", formats: ["png"] },
+    { label: "Sticker bomb viggy", file: "thororen-bomb-viggy", formats: ["png"] },
 ]
 
 export default function ButtonPage() {
