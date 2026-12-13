@@ -443,7 +443,7 @@ const friendsList = [
         alt: "krystalskull",
         name: "Krystal",
         id: "929208515883569182",
-        button: "https://krystal.thororen.com/assets/88x31/678552e0-b2f0-441c-af7b-483a23360645.gif",
+        button: "https://krystal.thororen.com/assets/88x31/krystal.gif",
     },
     {
         url: "https://vendicated.dev",

@@ -64,7 +64,6 @@ const buttons = [
     { label: "Grok", file: "thororen-grok" },
     { label: "Discord", file: "thororen-discord" },
     { label: "Discord Phoenix", file: "thororen-phoenix" },
-    { label: "Krystal", file: "thororen-krystal" },
     { label: "Spotify", file: "thororen-spotify" },
     { label: "YouTube", file: "thororen-youtube" },
     { label: "Twitch", file: "thororen-twitch" },
