@@ -467,7 +467,7 @@ const friendsList = [
         alt: "meolsei",
         name: "Mae",
         id: "1404630021615779881",
-        button: "https://meolsei.com/assets/img/88x31.png",
+        button: "https://meolsei.com/assets/img/88x31.gif",
     },
 ]
 
