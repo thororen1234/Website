@@ -105,7 +105,7 @@ export default function ButtonPage() {
                                 <CopyButton
                                     key={ext}
                                     label={ext.toUpperCase()}
-                                    text={`<a href="${siteUrl}" title="thororen" rel="nofollow"><img src="${siteUrl}/assets/88x31/${file}.${ext}" alt="thororen" width="88" height="31" /></a>`}
+                                    text={`<a href="${siteUrl}" rel="nofollow" style="width: 88px; height: 31px;"><img src="${siteUrl}/assets/88x31/${file}.${ext}" style="image-rendering: pixelated; width: 88px; height: 31px;" /></a>`}
                                 />
                             ))}
                         </div>
