@@ -34,8 +34,6 @@ export const githubUser = "thororen1234"
 
 export const malUsername = "thororen"
 export const steamId = "76561198278966555"
-export const mcUsername = "thororen"
-export const mcUuid = "64acee6ee5e14ba881146464cca7989c"
 
 export const liveRefreshSeconds = 15
 

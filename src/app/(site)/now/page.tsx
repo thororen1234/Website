@@ -5,7 +5,6 @@ import DiscordEmbed from "@/components/Layout/DiscordEmbed"
 import ActivityFeed from "@/components/Widgets/ActivityFeed"
 import CodingSection from "@/components/Widgets/CodingSection"
 import SteamSection from "@/components/Widgets/SteamSection"
-import MinecraftSection from "@/components/Widgets/MinecraftSection"
 import LiveRefresh from "@/components/Widgets/LiveRefresh"
 import WatchingSection from "@/components/Widgets/WatchingSection"
 import { liveRefreshSeconds } from "@/consts"
@@ -28,7 +27,6 @@ export default function Now() {
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
                 <div className="flex flex-col gap-8 empty:hidden">
                     <SteamSection />
-                    <MinecraftSection />
                     <WatchingSection />
                 </div>
 
