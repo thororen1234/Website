@@ -76,9 +76,21 @@ const buttons = [
     { label: "Telegram", file: "thororen-telegram" },
     { label: "Sticker bomb", file: "thororen-bomb", formats: ["png"] },
     { label: "Sticker bomb 2", file: "thororen-bomb2", formats: ["png"] },
-    { label: "Sticker bomb giggly", file: "thororen-bomb-giggly", formats: ["png"] },
-    { label: "Sticker bomb shiggy", file: "thororen-bomb-shiggy", formats: ["png"] },
-    { label: "Sticker bomb viggy", file: "thororen-bomb-viggy", formats: ["png"] },
+    {
+        label: "Sticker bomb giggly",
+        file: "thororen-bomb-giggly",
+        formats: ["png"],
+    },
+    {
+        label: "Sticker bomb shiggy",
+        file: "thororen-bomb-shiggy",
+        formats: ["png"],
+    },
+    {
+        label: "Sticker bomb viggy",
+        file: "thororen-bomb-viggy",
+        formats: ["png"],
+    },
 ]
 
 export default function ButtonPage() {

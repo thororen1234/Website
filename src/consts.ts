@@ -170,14 +170,14 @@ export const socials: Social[] = [
     },
     ...(steamId
         ? [
-            {
-                text: "Steam",
-                url: /^\d{17}$/.test(steamId)
-                    ? `https://steamcommunity.com/profiles/${steamId}`
-                    : `https://steamcommunity.com/id/${steamId}`,
-                icon: Steam,
-            },
-        ]
+              {
+                  text: "Steam",
+                  url: /^\d{17}$/.test(steamId)
+                      ? `https://steamcommunity.com/profiles/${steamId}`
+                      : `https://steamcommunity.com/id/${steamId}`,
+                  icon: Steam,
+              },
+          ]
         : []),
     {
         text: "Discord",
@@ -462,7 +462,8 @@ const friendsList = [
     },
     {
         url: "https://meolsei.com",
-        fallback: "https://gitlab.com/uploads/-/system/user/avatar/37771094/avatar.png",
+        fallback:
+            "https://gitlab.com/uploads/-/system/user/avatar/37771094/avatar.png",
         alt: "meolsei",
         name: "Mae",
         id: "1404630021615779881",
