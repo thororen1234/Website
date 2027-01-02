@@ -5,6 +5,8 @@ export type Icon = ComponentType<LucideProps>
 
 export type Theme = "light" | "dark"
 
+export type SiteSkin = "default" | "eva-01"
+
 export interface Info {
     icon: Icon
     text: string

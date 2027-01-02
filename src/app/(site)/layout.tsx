@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
-import Footer from "@/components/Layout/Footer"
-import Header from "@/components/Layout/Header"
+import SiteShell from "@/components/Layout/SiteShell"
 import { getBadges, getDiscordUser } from "@/lib/discord-profile"
 import { ProfileProvider } from "@/lib/profile"
 
@@ -14,16 +13,8 @@ export default async function SiteLayout({
     const [user, badges] = await Promise.all([getDiscordUser(), getBadges()])
 
     return (
-        <>
-            <div className="flex min-h-dvh flex-col">
-                <ProfileProvider user={user} badges={badges}>
-                    <Header />
-                    <main className="flex flex-1 flex-col gap-8 px-3 pt-6">
-                        {children}
-                    </main>
-                </ProfileProvider>
-                <Footer />
-            </div>
-        </>
+        <ProfileProvider user={user} badges={badges}>
+            <SiteShell>{children}</SiteShell>
+        </ProfileProvider>
     )
 }

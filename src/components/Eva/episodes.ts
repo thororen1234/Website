@@ -1,0 +1,27 @@
+import { navLinks } from "@/consts"
+
+const numerals = ["壱", "弐", "参", "四", "伍", "六"]
+
+const cards: Record<string, { kanji: string; still: string }> = {
+    "/projects": { kanji: "計画", still: "/assets/eva/projects.webp" },
+    "/now": { kanji: "現在", still: "/assets/eva/now.webp" },
+    "/discord": { kanji: "通信", still: "/assets/eva/discord.webp" },
+    "/fortnite": { kanji: "戦闘", still: "/assets/eva/fortnite.webp" },
+    "/misc": { kanji: "雑録", still: "/assets/eva/misc.webp" },
+}
+
+export const episodes = navLinks.flatMap(({ text, href }, index) =>
+    cards[href]
+        ? [
+              {
+                  text,
+                  href,
+                  number: index + 1,
+                  title: `第${numerals[index]}話`,
+                  ...cards[href],
+              },
+          ]
+        : [],
+)
+
+export type Episode = (typeof episodes)[number]

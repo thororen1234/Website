@@ -1,0 +1,8 @@
+TitleSerif, TitleMincho, TitleSans and TitleSegment are subset and condensed
+versions of these fonts, all under the SIL Open Font License 1.1 (see
+LICENSE.txt for the license text):
+
+TitleSerif: Tinos, Copyright Google Inc.
+TitleMincho: Noto Serif JP, Copyright Adobe
+TitleSans: Archivo, Copyright The Archivo Project Authors
+TitleSegment: DSEG, Copyright (c) 2017 keshikan, Reserved Font Name "DSEG"
