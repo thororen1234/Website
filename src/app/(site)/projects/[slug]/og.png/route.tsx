@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises"
 import path from "node:path"
-import { ImageResponse } from "next/og"
 import { projects } from "@/consts"
+import { ogTag, renderOgCard } from "@/lib/og"
 import { getProject, isActive, yearRange } from "@/lib/projects"
 import { excerpt } from "@/lib/text"
 
@@ -19,13 +19,6 @@ async function readIcon(icon?: string) {
     }
 }
 
-const pill = {
-    padding: "8px 24px",
-    borderRadius: 999,
-    background: "#27272a",
-    color: "#e5e5e5",
-}
-
 export async function GET(
     _request: Request,
     { params }: { params: Promise<{ slug: string }> },
@@ -36,101 +29,64 @@ export async function GET(
     const icon = await readIcon(project.icon)
     const active = isActive(project)
 
-    return new ImageResponse(
+    return renderOgCard(
         <div
             style={{
-                width: "100%",
-                height: "100%",
+                flex: 1,
                 display: "flex",
                 flexDirection: "column",
-                background: "#09090b",
-                color: "#e5e5e5",
+                gap: 28,
             }}
         >
-            <div
-                style={{
-                    height: 10,
-                    background: "linear-gradient(90deg, #9f1239, #f43f5e)",
-                }}
-            />
+            <div style={{ fontSize: 30, color: "#a3a3a3" }}>
+                {`thororen.com/projects/${project.slug}`}
+            </div>
 
-            <div
-                style={{
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    padding: "64px 80px",
-                }}
-            >
-                <div style={{ display: "flex", flexDirection: "column" }}>
-                    <div
-                        style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 32,
-                        }}
-                    >
-                        {icon && (
-                            <img
-                                src={icon}
-                                alt=""
-                                width={128}
-                                height={128}
-                                style={{ borderRadius: 24 }}
-                            />
-                        )}
-                        <div
-                            style={{
-                                fontSize: 84,
-                                fontWeight: 700,
-                                color: "#fafafa",
-                            }}
-                        >
-                            {project.title}
-                        </div>
-                    </div>
-
-                    <div
-                        style={{
-                            marginTop: 40,
-                            fontSize: 34,
-                            lineHeight: 1.4,
-                            color: "#a1a1aa",
-                        }}
-                    >
-                        {excerpt(project.description, 170)}
-                    </div>
-                </div>
-
+            <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+                {icon && (
+                    <img
+                        src={icon}
+                        alt=""
+                        width={96}
+                        height={96}
+                        style={{ borderRadius: 20, objectFit: "contain" }}
+                    />
+                )}
                 <div
                     style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        fontSize: 30,
-                        color: "#a1a1aa",
+                        flex: 1,
+                        fontSize: 76,
+                        fontWeight: 600,
+                        lineHeight: 1.1,
+                        letterSpacing: -1.5,
+                        color: "#f5f5f5",
                     }}
                 >
-                    <div style={{ display: "flex", gap: 16 }}>
-                        <span
-                            style={{
-                                ...pill,
-                                background: active ? "#064e3b" : "#27272a",
-                            }}
-                        >
-                            {`${active ? "Active" : "Past"} · ${yearRange(project)}`}
-                        </span>
-                        {project.tags?.slice(0, 2).map((tag) => (
-                            <span key={tag} style={pill}>
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
-                    <span>thororen.com</span>
+                    {project.title}
                 </div>
             </div>
+
+            <div style={{ fontSize: 32, lineHeight: 1.45, color: "#a3a3a3" }}>
+                {excerpt(project.description, 170)}
+            </div>
+
+            <div style={{ display: "flex", gap: 12 }}>
+                <div
+                    style={{
+                        ...ogTag,
+                        background: active ? "#153a31" : ogTag.background,
+                    }}
+                >
+                    {active ? "Active" : "Past"}
+                </div>
+                {[yearRange(project), ...(project.tags ?? []).slice(0, 2)].map(
+                    (tag) => (
+                        <div key={tag} style={ogTag}>
+                            {tag}
+                        </div>
+                    ),
+                )}
+            </div>
         </div>,
-        { width: 1200, height: 630 },
     )
 }
