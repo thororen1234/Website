@@ -272,6 +272,7 @@ export const projects: Project[] = [
     {
         slug: "mcdii-mods",
         start: 2026,
+        end: 2026,
         title: "MCDII Mods",
         description:
             "Mods for Minecraft Dungeons II and a mod manager to install and toggle them.",
