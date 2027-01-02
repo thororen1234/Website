@@ -1,0 +1,324 @@
+@font-face {
+    font-family: "Title Slab";
+    font-display: block;
+    src: url("/assets/fonts/TitleSlab.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Title Maru";
+    font-display: block;
+    src: url("/assets/fonts/TitleMaru.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Title Garamond";
+    font-display: block;
+    src: url("/assets/fonts/TitleGaramond.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Title Cowboy";
+    font-display: block;
+    src: url("/assets/fonts/TitleCowboy.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Title Wide";
+    font-display: block;
+    src: url("/assets/fonts/TitleWide.woff2") format("woff2");
+}
+
+[data-skin="bebop"] {
+    --skin-title: "Title Slab", serif;
+    --skin-heading: "Title Maru", sans-serif;
+    --skin-case: none;
+    --skin-accent: #e0a13a;
+    --skin-panel: #000;
+    --skin-line: #e0a13a66;
+    --skin-background: #000;
+}
+
+.bebop-slab {
+    font-family: "Title Slab", serif;
+}
+
+.bebop-rough {
+    filter: url("#bebop-rough");
+}
+
+.bebop-maru {
+    font-family: "Title Maru", sans-serif;
+}
+
+.bebop-serif {
+    font-family: "Title Garamond", serif;
+}
+
+.bebop-cowboy {
+    font-family: "Title Cowboy", serif;
+}
+
+.bebop-wide {
+    font-family: "Title Wide", sans-serif;
+}
+
+.bebop-boxed {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35em;
+    font-family: "Title Maru", sans-serif;
+    line-height: 1.25;
+}
+
+.bebop-boxed > span {
+    display: flex;
+    border: 1px solid;
+}
+
+.bebop-boxed > span > span {
+    min-width: 0.82em;
+    padding-inline: 0.12em;
+    text-align: center;
+}
+
+.bebop-boxed > span > span + span {
+    border-left: 1px solid;
+}
+
+.bebop-wall {
+    color: #000;
+    background: var(--panel);
+}
+
+.bebop-wall > span {
+    font-size: 1.35rem;
+    line-height: 1.45;
+    white-space: nowrap;
+    opacity: 0.8;
+    transition: transform 6s linear;
+}
+
+.bebop-wall > span:nth-of-type(even) {
+    font-size: 1.05rem;
+    font-style: italic;
+    translate: -8rem;
+}
+
+.bebop-wall::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        #0000 0 calc(20% - 8px),
+        #000 calc(20% - 8px) 20%
+    );
+}
+
+.group:is(:hover, :focus-visible) .bebop-wall {
+    color: var(--panel);
+    background: #000;
+}
+
+.group:is(:hover, :focus-visible) .bebop-wall > span {
+    transform: translateX(-14rem);
+}
+
+.group:is(:hover, :focus-visible) .bebop-wall > span:nth-of-type(even) {
+    transform: translateX(8rem);
+}
+
+@media (width >= 64rem) {
+    .bebop-strips:not(:hover, :focus-within) > a:first-child {
+        flex-grow: 4.5;
+    }
+
+    .bebop-stack,
+    .bebop-stack > span {
+        flex-direction: column;
+    }
+
+    .bebop-stack > span > span + span {
+        border-top: 1px solid;
+        border-left: 0;
+    }
+}
+
+.bebop-console {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.bebop-piece {
+    position: relative;
+    container-type: inline-size;
+    background-image: url("/assets/bebop/wanted.webp");
+}
+
+.bebop-line-text {
+    position: absolute;
+    left: calc((var(--lx) - var(--x)) * var(--u));
+    top: calc((var(--ly) - var(--y)) * var(--u));
+    width: calc(var(--lw) * var(--u));
+    overflow: hidden;
+    font-size: calc(var(--ls) * var(--u));
+    line-height: calc(var(--lh) * var(--u));
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 0 0.35em currentColor;
+}
+
+.bebop-screen,
+.bebop-voice {
+    position: absolute;
+    overflow: hidden;
+    clip-path: polygon(
+        5% 0,
+        95% 0,
+        100% 5%,
+        100% 95%,
+        95% 100%,
+        5% 100%,
+        0 95%,
+        0 5%
+    );
+}
+
+.bebop-screen {
+    left: calc((243 - var(--x)) * var(--u));
+    top: calc((140 - var(--y)) * var(--u));
+    width: calc(525 * var(--u));
+    height: calc(582 * var(--u));
+    background: #2b2530;
+}
+
+.bebop-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(#0000 0 2px, #0b071626 2px 4px),
+        linear-gradient(#0b0716cc, #0000 24%, #0000 72%, #0b0716aa);
+}
+
+.bebop-screen img {
+    filter: saturate(0.9) brightness(0.86);
+}
+
+.bebop-voice {
+    left: calc((476 - var(--x)) * var(--u));
+    top: calc((852 - var(--y)) * var(--u));
+    width: calc(380 * var(--u));
+    height: calc(194 * var(--u));
+}
+
+@media (width >= 40rem) {
+    .bebop-console {
+        position: relative;
+        display: block;
+        aspect-ratio: 1448 / 1080;
+        background: url("/assets/bebop/wanted.webp") center / 100% 100%;
+    }
+
+    .bebop-piece {
+        position: absolute;
+        left: var(--left);
+        top: var(--top);
+        width: var(--width);
+        background-image: none;
+    }
+}
+
+.bebop-type {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-size: clamp(0.8rem, 1.7vh + 0.3vw, 1.7rem);
+    line-height: 1.35;
+    white-space: nowrap;
+    color: #000;
+}
+
+.bebop-type div {
+    animation: bebop-type 40s linear both;
+}
+
+.bebop-type :is(span, strong) {
+    display: block;
+}
+
+.bebop-type span:nth-child(even) {
+    margin-left: -7rem;
+    font-size: 0.8em;
+    font-style: italic;
+}
+
+.bebop-type strong {
+    margin-left: -2rem;
+    font-size: 4.4em;
+    font-weight: 400;
+    line-height: 0.95;
+}
+
+@keyframes bebop-type {
+    to {
+        transform: translateX(-30rem);
+    }
+}
+
+.bebop-line {
+    position: absolute;
+    background: #e0a13a;
+}
+
+.bebop-line-x {
+    inset-block: 0;
+    width: 2px;
+    animation: bebop-x 1.8s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+.bebop-line-y {
+    inset-inline: 0;
+    height: 2px;
+    animation: bebop-y 1.8s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+@keyframes bebop-x {
+    from {
+        left: var(--from);
+    }
+    to {
+        left: var(--to);
+    }
+}
+
+@keyframes bebop-y {
+    from {
+        top: var(--from);
+    }
+    to {
+        top: var(--to);
+    }
+}
+
+.bebop-drift {
+    animation: bebop-drift 70s linear infinite alternate;
+}
+
+@keyframes bebop-drift {
+    from {
+        transform: translate(26%, -14%);
+    }
+    to {
+        transform: translate(-34%, 24%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bebop-drift,
+    .bebop-type div {
+        animation: none;
+    }
+}

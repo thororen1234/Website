@@ -1,0 +1,116 @@
+@font-face {
+    font-family: "Title Serif";
+    font-display: block;
+    src: url("/assets/fonts/TitleSerif.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Title Mincho";
+    font-display: block;
+    src: url("/assets/fonts/TitleMincho.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Title Sans";
+    font-display: block;
+    src: url("/assets/fonts/TitleSans.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Title Segment";
+    font-display: block;
+    src: url("/assets/fonts/TitleSegment.woff2") format("woff2");
+}
+
+.eva-title {
+    font-family: "Title Serif", "Title Mincho", serif;
+    -webkit-text-stroke: 0.005em currentColor;
+}
+
+.eva-mincho {
+    font-family: "Title Mincho", serif;
+    -webkit-text-stroke: 0.012em currentColor;
+}
+
+.eva-sans {
+    font-family: "Title Sans", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+.eva-segment {
+    font-family: "Title Segment", monospace;
+}
+
+.eva-shadow {
+    text-shadow: 0 0 0.12em rgb(0 0 0 / 0.55);
+}
+
+.eva-monitor {
+    position: relative;
+    aspect-ratio: 1;
+    background: linear-gradient(#7d2a68, #e879bb);
+}
+
+.eva-monitor .eva-segment {
+    text-shadow: 0 0 0.3em #ff5fc4;
+}
+
+.eva-comb {
+    --hex: clamp(8.25rem, 17vw, 17rem);
+}
+
+.eva-hex {
+    position: absolute;
+    left: calc(var(--hex) * (var(--q) * 0.75 - 0.5));
+    top: calc(var(--hex) * 0.866 * (var(--r) + var(--q) / 2 - 0.5));
+    width: calc(var(--hex) * 0.965);
+    height: calc(var(--hex) * 0.835);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Title Sans", sans-serif;
+    font-size: calc(var(--hex) * 0.15);
+    text-transform: uppercase;
+    color: #000;
+    background: #ef3b12;
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+.eva-hex::before,
+.eva-hex::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 24%;
+    height: 22%;
+    translate: -50% 0;
+    background: currentColor;
+}
+
+.eva-hex::before {
+    top: 11%;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.eva-hex::after {
+    bottom: 11%;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+a.eva-hex:hover,
+a.eva-hex:focus-visible {
+    color: #ef3b12;
+    background: #000;
+    outline: none;
+}
+
+[data-skin="eva-01"] {
+    --skin-title: "Title Serif", "Title Mincho", serif;
+    --skin-heading: "Title Sans", sans-serif;
+    --skin-case: uppercase;
+    --skin-accent: #ef3b12;
+    --skin-panel: #000;
+    --skin-line: #ffffff38;
+    --skin-background: #000;
+}

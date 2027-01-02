@@ -1,13 +1,13 @@
+import Still from "@/components/Layout/Still"
 import type { Episode } from "@/components/Eva/episodes"
 
 export default function EpisodeCard({ episode }: { episode: Episode }) {
     return (
         <>
-            <img
+            <Still
                 src={episode.still}
-                alt=""
-                draggable={false}
-                className="absolute inset-0 size-full object-cover select-none"
+                style={{ objectPosition: episode.position }}
+                className="absolute inset-0 size-full object-cover"
             />
             <div className="eva-shadow absolute inset-0 flex flex-col justify-between p-5 sm:p-10">
                 <p lang="ja" className="eva-title eva-mincho leading-none">

@@ -1,7 +1,13 @@
 import type { SiteSkin, Theme } from "@/types"
 
+export const skins: { id: SiteSkin; text: string }[] = [
+    { id: "eva-01", text: "Evangelion" },
+    { id: "bebop", text: "Cowboy Bebop" },
+    { id: "hells-paradise", text: "Hell's Paradise" },
+]
+
 export function isSiteSkin(value: string | null): value is SiteSkin {
-    return value === "default" || value === "eva-01"
+    return value === "default" || skins.some(({ id }) => id === value)
 }
 
 export function getTheme(): Theme {
@@ -44,7 +50,7 @@ export function setSkin(skin: SiteSkin): SiteSkin {
     document.documentElement.setAttribute("data-skin", skin)
     document.documentElement.setAttribute(
         "data-theme",
-        skin === "eva-01" ? "dark" : getTheme(),
+        skin === "default" ? getTheme() : "dark",
     )
     window.dispatchEvent(new CustomEvent("site-theme-change"))
     return skin

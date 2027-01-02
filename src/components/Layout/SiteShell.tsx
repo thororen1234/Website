@@ -1,38 +1,25 @@
 "use client"
 
-import { usePathname } from "next/navigation"
+import dynamic from "next/dynamic"
 import type { ReactNode } from "react"
-import EvaFooter from "@/components/Eva/EvaFooter"
-import EvaHeader from "@/components/Eva/EvaHeader"
-import EvaHome from "@/components/Eva/EvaHome"
-import EvaIntro from "@/components/Eva/EvaIntro"
 import Footer from "@/components/Layout/Footer"
 import Header from "@/components/Layout/Header"
 import { useSiteTheme } from "@/components/ThemeProvider"
 
+const shells = {
+    "eva-01": dynamic(() => import("@/components/Eva/EvaShell")),
+    bebop: dynamic(() => import("@/components/Bebop/BebopShell")),
+    "hells-paradise": dynamic(
+        () => import("@/components/Paradise/ParadiseShell"),
+    ),
+}
+
 export default function SiteShell({ children }: { children: ReactNode }) {
     const { skin, hydrated } = useSiteTheme()
-    const pathname = usePathname()
 
-    if (hydrated && skin === "eva-01") {
-        if (pathname === "/") {
-            return (
-                <div className="eva">
-                    <EvaIntro />
-                    <EvaHome />
-                </div>
-            )
-        }
-
-        return (
-            <div className="eva flex min-h-dvh flex-col">
-                <EvaHeader />
-                <main className="eva-page flex flex-1 flex-col gap-14 px-5 pt-12 sm:px-10">
-                    {children}
-                </main>
-                <EvaFooter />
-            </div>
-        )
+    if (hydrated && skin !== "default") {
+        const Shell = shells[skin]
+        return <Shell>{children}</Shell>
     }
 
     return (

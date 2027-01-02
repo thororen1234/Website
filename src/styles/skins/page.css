@@ -1,0 +1,64 @@
+[data-skin]:not([data-skin="default"]) .default-shell {
+    visibility: hidden;
+}
+
+body:has(.skin),
+[data-skin]:not([data-skin="default"]) body:has(.default-shell) {
+    max-width: none;
+    background: var(--skin-background);
+}
+
+.skin-page :is([class*="rounded"]):not(.rounded-full) {
+    border-radius: 0;
+}
+
+.skin-page .rounded-2xl.border {
+    border-color: var(--skin-line);
+    background: var(--skin-panel);
+    box-shadow: none;
+}
+
+.skin-page .group.rounded-2xl.border:hover {
+    border-color: var(--skin-accent);
+}
+
+.skin-page section > div:first-child {
+    font-family: var(--skin-title);
+    font-size: 2.5rem;
+    line-height: 1;
+    text-transform: var(--skin-case);
+    color: #fff;
+}
+
+.skin-page section > div:first-child > svg {
+    display: none;
+}
+
+.skin-page section > div:first-child > span {
+    font-family: "Inter", sans-serif;
+    font-size: 0.875rem;
+    text-transform: none;
+}
+
+.skin-page h1,
+.skin-page h3 {
+    font-family: var(--skin-heading);
+    font-size: 1.75rem;
+    line-height: 1;
+    text-transform: var(--skin-case);
+}
+
+.skin-page .bg-rose-600,
+.skin-page .bg-rose-500 {
+    background: var(--skin-accent);
+}
+
+.skin-page .text-rose-500,
+.skin-page .hover\:text-rose-500:hover,
+.skin-page .group:hover .group-hover\:text-rose-500 {
+    color: var(--skin-accent);
+}
+
+.skin-page .accent-rose-600 {
+    accent-color: var(--skin-accent);
+}

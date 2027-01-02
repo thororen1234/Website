@@ -1,34 +1,15 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import EpisodeCard from "@/components/Eva/EpisodeCard"
 import { episodes } from "@/components/Eva/episodes"
 import ThemeToggle from "@/components/ThemeToggle"
+import { useArrowFocus } from "@/lib/useArrowFocus"
 
 export default function TitleStage() {
     const [cut, setCut] = useState<number | null>(null)
-    const navRef = useRef<HTMLElement>(null)
-
-    useEffect(() => {
-        const onKeyDown = (event: KeyboardEvent) => {
-            const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
-            if (!step || event.altKey || event.ctrlKey || event.metaKey) return
-            if (window.scrollY > window.innerHeight / 2) return
-
-            const links = [...navRef.current!.querySelectorAll("a")]
-            const current = links.findIndex(
-                (link) => link === document.activeElement,
-            )
-            const next =
-                current === -1 && step === -1
-                    ? links.length - 1
-                    : (current + step + links.length) % links.length
-            links[next].focus()
-        }
-        window.addEventListener("keydown", onKeyDown)
-        return () => window.removeEventListener("keydown", onKeyDown)
-    }, [])
+    const navRef = useArrowFocus<HTMLElement>()
 
     return (
         <section className="flex h-svh flex-col">
@@ -60,9 +41,9 @@ export default function TitleStage() {
                 ))}
 
                 <div
-                    className={`absolute top-5 right-5 sm:top-10 sm:right-10 ${cut === null ? "" : "invisible"}`}
+                    className={`eva-sans absolute top-5 right-5 sm:top-10 sm:right-10 ${cut === null ? "" : "invisible"}`}
                 >
-                    <ThemeToggle variant="eva" />
+                    <ThemeToggle skin />
                 </div>
             </div>
 

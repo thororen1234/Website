@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
 import { ThemeProvider } from "@/components/ThemeProvider"
 import { siteUrl } from "@/consts"
+import { skins } from "@/utils/theme"
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
@@ -13,7 +14,7 @@ export const viewport: Viewport = {
     themeColor: "#970000ff",
 }
 
-const themeScript = `try{var p=new URLSearchParams(location.search).get('theme');var s=p==='eva-01'||p==='default'?p:localStorage.getItem('site-skin');if(s!=='eva-01'&&s!=='default'){s='default'}localStorage.setItem('site-skin',s);document.documentElement.setAttribute('data-skin',s);var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';localStorage.setItem('theme',t)}document.documentElement.setAttribute('data-theme',s==='eva-01'?'dark':t)}catch(e){}`
+const themeScript = `try{var p=new URLSearchParams(location.search).get('theme');var k=${JSON.stringify(["default", ...skins.map(({ id }) => id)])};var s=k.includes(p)?p:localStorage.getItem('site-skin');if(!k.includes(s)){s='default'}localStorage.setItem('site-skin',s);document.documentElement.setAttribute('data-skin',s);var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';localStorage.setItem('theme',t)}document.documentElement.setAttribute('data-theme',s==='default'?t:'dark')}catch(e){}`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (

@@ -1,17 +1,16 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
 import EvaFooter from "@/components/Eva/EvaFooter"
 import Harmonics from "@/components/Eva/Harmonics"
 import Honeycomb from "@/components/Eva/Honeycomb"
 import TitleStage from "@/components/Eva/TitleStage"
 import Badges from "@/components/Profile/Badges"
 import ClanTag from "@/components/Profile/ClanTag"
-import { bio, discordUserId, friends, information, projects } from "@/consts"
-import { useProfile } from "@/lib/profile"
+import FriendButtons from "@/components/Profile/FriendButtons"
+import { bio, discordUserId, information, projects } from "@/consts"
 import { isActive, yearRange } from "@/lib/projects"
-import { statusLabels } from "@/lib/status"
+import { useLive } from "@/lib/useLive"
 
 const monitors = Array.from({ length: 6 }, (_, index) =>
     (discordUserId + discordUserId)
@@ -20,24 +19,7 @@ const monitors = Array.from({ length: 6 }, (_, index) =>
 )
 
 export default function EvaHome() {
-    const { lanyard, timezone } = useProfile()
-    const [time, setTime] = useState("00:00:00")
-
-    useEffect(() => {
-        if (!timezone) return
-        const format = new Intl.DateTimeFormat("en-GB", {
-            timeZone: timezone,
-            timeStyle: "medium",
-        })
-        const update = () => setTime(format.format(new Date()))
-        update()
-        const interval = setInterval(update, 1000)
-        return () => clearInterval(interval)
-    }, [timezone])
-
-    const status = lanyard?.discord_status ?? "offline"
-    const note = lanyard?.activities?.find((a) => a.type === 4)?.state
-    const activity = lanyard?.activities?.find((a) => a.type !== 4)
+    const { time, status, note, activity, artist } = useLive()
 
     return (
         <main>
@@ -75,7 +57,7 @@ export default function EvaHome() {
                         {information.map(({ text }) => (
                             <span key={text}>{text}</span>
                         ))}
-                        <ClanTag />
+                        <ClanTag className="gap-2 border border-white px-2 py-0.5" />
                     </div>
                     <Badges />
                 </div>
@@ -97,7 +79,7 @@ export default function EvaHome() {
                             Discord
                         </dt>
                         <dd className="eva-sans text-4xl leading-none">
-                            {statusLabels[status] ?? statusLabels.offline}
+                            {status}
                         </dd>
                         {note && (
                             <dd className="mt-2 truncate text-white/70">
@@ -110,13 +92,11 @@ export default function EvaHome() {
                             Activity
                         </dt>
                         <dd className="eva-sans truncate text-4xl leading-none">
-                            {activity
-                                ? activity.details || activity.name
-                                : "Nothing"}
+                            {activity}
                         </dd>
-                        {activity?.state && (
+                        {artist && (
                             <dd className="mt-2 truncate text-white/70">
-                                {activity.state}
+                                {artist}
                             </dd>
                         )}
                     </div>
@@ -159,26 +139,7 @@ export default function EvaHome() {
                 <h2 className="eva-title text-5xl leading-[.9] uppercase sm:text-7xl">
                     Cast
                 </h2>
-                <div className="flex flex-wrap gap-3">
-                    {friends.map((friend) => (
-                        <a
-                            key={friend.id}
-                            href={friend.url}
-                            title={friend.name}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            <img
-                                src={friend.button}
-                                alt={friend.alt}
-                                width={88}
-                                height={31}
-                                draggable={false}
-                                className="[image-rendering:pixelated]"
-                            />
-                        </a>
-                    ))}
-                </div>
+                <FriendButtons />
             </section>
 
             <EvaFooter />

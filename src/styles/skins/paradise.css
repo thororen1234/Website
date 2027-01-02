@@ -1,0 +1,186 @@
+@font-face {
+    font-family: "Title Brush";
+    font-display: block;
+    src: url("/assets/fonts/TitleBrush.woff2") format("woff2");
+}
+
+[data-skin="hells-paradise"] {
+    --skin-title: "Title Brush", serif;
+    --skin-heading: "Title Brush", serif;
+    --skin-case: none;
+    --skin-accent: #e0403a;
+    --skin-panel: #15100d;
+    --skin-line: #6b452766;
+    --skin-background: #0b0807;
+}
+
+.paradise-brush {
+    font-family: "Title Brush", serif;
+    -webkit-text-stroke: 0.012em currentColor;
+}
+
+.paradise-shadow {
+    text-shadow:
+        0 0 0.06em rgb(0 0 0 / 0.7),
+        0 0 0.4em rgb(0 0 0 / 0.55);
+}
+
+.paradise-window {
+    mask-image: radial-gradient(
+        circle var(--r, 0) at var(--x, 50%) var(--y, 50%),
+        #000 72%,
+        transparent
+    );
+}
+
+.paradise-scroll {
+    background:
+        repeating-linear-gradient(45deg, #0000 0 9px, #a4662b66 9px 11px),
+        repeating-linear-gradient(-45deg, #5d3417 0 9px, #7a4820 9px 11px);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.4s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.paradise-scroll[data-open="true"] {
+    clip-path: inset(0);
+}
+
+.paradise-paper {
+    color: #2a1a0e;
+    background:
+        radial-gradient(ellipse at 50% 50%, #0000 55%, #9c6b2f55), #ecdcae;
+}
+
+.paradise-seal {
+    color: #f6e6c4;
+    background: #b3221c;
+    border-radius: 0.12em;
+}
+
+.paradise-candle {
+    transition: filter 1.2s;
+}
+
+.paradise-candle[data-lit="false"] {
+    filter: brightness(0.28) saturate(0.3);
+}
+
+.paradise-candle[data-lit="true"] {
+    animation: paradise-flicker 4s ease-in-out infinite;
+}
+
+@keyframes paradise-flicker {
+    0%,
+    100% {
+        filter: brightness(1);
+    }
+    22% {
+        filter: brightness(1.14);
+    }
+    31% {
+        filter: brightness(0.9);
+    }
+    58% {
+        filter: brightness(1.08);
+    }
+    77% {
+        filter: brightness(0.95);
+    }
+}
+
+.paradise-door {
+    transition: transform 1.9s cubic-bezier(0.6, 0, 0.15, 1);
+}
+
+.paradise-door[data-open="true"][data-side="left"] {
+    transform: translateX(-100%);
+}
+
+.paradise-door[data-open="true"][data-side="right"] {
+    transform: translateX(100%);
+}
+
+.paradise-strip {
+    writing-mode: vertical-rl;
+    transform-origin: top center;
+    rotate: var(--tilt);
+    transition: rotate 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+    box-shadow: 0 0.6rem 1.4rem rgb(0 0 0 / 0.55);
+}
+
+.paradise-strip:hover,
+.paradise-strip:focus-visible {
+    rotate: calc(var(--tilt) * -2.2);
+    color: #f6e6c4;
+    background: #b3221c;
+    outline: none;
+}
+
+.paradise-beam::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1.1rem;
+    background: linear-gradient(#5a3820, #2b180c);
+    box-shadow: 0 0.3rem 1rem rgb(0 0 0 / 0.6);
+}
+
+.paradise-ema {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 8rem;
+    height: 6.2rem;
+    margin-top: 4.6rem;
+    padding-top: 1.3rem;
+    transform-origin: 50% -4rem;
+    transition: rotate 0.6s cubic-bezier(0.3, 1.9, 0.5, 1);
+    filter: drop-shadow(0 0.4rem 0.6rem rgb(0 0 0 / 0.5));
+}
+
+.paradise-ema::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        repeating-linear-gradient(
+            92deg,
+            #0000 0 7px,
+            #8a552233 7px 8px,
+            #0000 8px 13px
+        ),
+        linear-gradient(#e2b377, #c48d4f);
+    clip-path: polygon(50% 0, 100% 26%, 100% 100%, 0 100%, 0 26%);
+}
+
+.paradise-ema::after {
+    content: "";
+    position: absolute;
+    bottom: calc(100% - 0.8rem);
+    left: 50%;
+    width: 2.6rem;
+    height: 4.6rem;
+    translate: -50% 0;
+    background: #b3221c;
+    clip-path: polygon(0 0, 6% 0, 50% 94%, 94% 0, 100% 0, 53% 100%, 47% 100%);
+}
+
+.paradise-ema:hover,
+.paradise-ema:focus-visible {
+    rotate: 7deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .paradise-scroll,
+    .paradise-door,
+    .paradise-strip,
+    .paradise-ema {
+        transition: none;
+    }
+
+    .paradise-candle[data-lit="true"] {
+        animation: none;
+    }
+}

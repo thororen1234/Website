@@ -38,8 +38,8 @@ export default function EvaHeader() {
                         )
                     })}
                 </nav>
-                <div className="max-md:ml-auto">
-                    <ThemeToggle variant="eva" />
+                <div className="eva-sans max-md:ml-auto">
+                    <ThemeToggle skin />
                 </div>
             </header>
 

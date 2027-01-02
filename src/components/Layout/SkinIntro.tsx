@@ -1,18 +1,25 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 
-export default function EvaIntro() {
+interface Props {
+    name: string
+    className?: string
+    children: ReactNode
+}
+
+export default function SkinIntro({ name, className = "", children }: Props) {
+    const key = `${name}-intro`
     const [open, setOpen] = useState(
         () =>
-            !sessionStorage.getItem("eva-intro") &&
+            !sessionStorage.getItem(key) &&
             !matchMedia("(prefers-reduced-motion: reduce)").matches,
     )
 
     useEffect(() => {
         if (!open) return
         const close = () => {
-            sessionStorage.setItem("eva-intro", "1")
+            sessionStorage.setItem(key, "1")
             setOpen(false)
         }
         const timer = setTimeout(close, 1800)
@@ -23,16 +30,13 @@ export default function EvaIntro() {
             window.removeEventListener("keydown", close)
             window.removeEventListener("pointerdown", close)
         }
-    }, [open])
+    }, [open, key])
 
     if (!open) return null
 
     return (
-        <div
-            lang="ja"
-            className="eva-title eva-mincho fixed inset-0 z-50 flex items-center justify-center bg-black text-[min(9vw,5rem)]"
-        >
-            時に、西暦{new Date().getFullYear()}年
+        <div className={`fixed inset-0 z-50 bg-black ${className}`}>
+            {children}
         </div>
     )
 }
