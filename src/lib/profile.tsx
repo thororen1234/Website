@@ -124,8 +124,18 @@ async function fetchTimezone() {
     }
 }
 
-export function ProfileProvider({ children }: { children: ReactNode }) {
-    const [profile, setProfile] = useState<Profile>(empty)
+interface ProviderProps {
+    user?: LanyardData["discord_user"] | null
+    badges?: Badge[] | null
+    children: ReactNode
+}
+
+export function ProfileProvider({ user, badges, children }: ProviderProps) {
+    const [profile, setProfile] = useState<Profile>({
+        ...empty,
+        lanyard: user ? { discord_user: user } : null,
+        badges: badges ?? [],
+    })
 
     useEffect(() => {
         let cancelled = false

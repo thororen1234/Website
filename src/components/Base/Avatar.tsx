@@ -6,8 +6,6 @@ import { statusColors } from "@/lib/status"
 export default function Avatar({ size }: { size: number }) {
     const { lanyard, decorUrl } = useProfile()
 
-    const user = lanyard?.discord_user
-    const hasAvatar = Boolean(user?.id && user?.avatar)
     const status = lanyard?.discord_status || "offline"
 
     return (
@@ -20,7 +18,7 @@ export default function Avatar({ size }: { size: number }) {
             }}
         >
             <img
-                src={hasAvatar ? "/assets/profile" : undefined}
+                src="/assets/profile"
                 className="rounded-full border border-zinc-800 bg-zinc-900 shadow select-none"
                 style={{ borderRadius: "50%" }}
                 width={size}

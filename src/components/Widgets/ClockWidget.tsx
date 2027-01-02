@@ -11,7 +11,7 @@ export default function ClockWidget() {
 
     return (
         <Widget icon={AlarmClock} title="Local time">
-            <div className="flex flex-col">
+            <div className="flex min-h-12 flex-col">
                 <span className="text-lg font-medium text-neutral-800 tabular-nums dark:text-neutral-200">
                     {time}
                 </span>

@@ -11,7 +11,7 @@ export default function ActivityWidget() {
     return (
         <Widget icon={ListMusic} title="Activity">
             {activity ? (
-                <div className="flex min-w-0 flex-col">
+                <div className="flex min-h-12 min-w-0 flex-col">
                     <span className="truncate text-lg font-medium text-neutral-800 dark:text-neutral-200">
                         {activity.details || activity.name || ""}
                     </span>
@@ -22,7 +22,7 @@ export default function ActivityWidget() {
                     )}
                 </div>
             ) : (
-                <span className="text-lg font-medium text-neutral-500 dark:text-neutral-400">
+                <span className="min-h-12 text-lg font-medium text-neutral-500 dark:text-neutral-400">
                     Nothing right now
                 </span>
             )}

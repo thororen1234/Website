@@ -22,7 +22,7 @@ export default function StatusWidget() {
 
     return (
         <Widget icon={CircleDot} title="Status">
-            <div className="flex flex-col">
+            <div className="flex min-h-12 flex-col">
                 <div className="flex items-center gap-2">
                     <span
                         className="size-3 shrink-0 rounded-full"
@@ -40,14 +40,16 @@ export default function StatusWidget() {
                 )}
             </div>
 
-            {customStatus && (
-                <p className="flex items-start gap-1.5 text-sm text-neutral-600 dark:text-neutral-400">
-                    <BookOpen size={16} className="mt-0.5 shrink-0" />
-                    <span className="min-w-0 wrap-break-word">
-                        {customStatus}
-                    </span>
-                </p>
-            )}
+            <p className="flex min-h-5 items-start gap-1.5 text-sm text-neutral-600 dark:text-neutral-400">
+                {customStatus && (
+                    <>
+                        <BookOpen size={16} className="mt-0.5 shrink-0" />
+                        <span className="truncate" title={customStatus}>
+                            {customStatus}
+                        </span>
+                    </>
+                )}
+            </p>
         </Widget>
     )
 }
